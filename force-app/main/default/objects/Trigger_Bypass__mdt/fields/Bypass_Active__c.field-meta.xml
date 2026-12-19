@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bypass_Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When checked, the Apex Trigger Handler skips execution for the specified Object API Name.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Bypass Active</label>
+    <type>Checkbox</type>
+</CustomField>
