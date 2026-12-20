@@ -1,0 +1,61 @@
+name: Salesforce CI Quality Gate
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  lwc-jest:
+    name: LWC Jest Unit Tests (Node 22 LTS)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run LWC Jest Unit Tests
+        run: npx sfdx-lwc-jest -- --passWithNoTests
+
+  pmd-static-analysis:
+    name: Apex Static Analysis (PMD 7)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (for PMD 7 CLI)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install PMD 7 CLI
+        run: |
+          PMD_VERSION="7.9.0"
+          curl -sSL "https://github.com/pmd/pmd/releases/download/pmd_releases%2F${PMD_VERSION}/pmd-dist-${PMD_VERSION}-bin.zip" -o pmd.zip
+          unzip -q pmd.zip
+          echo "${PWD}/pmd-bin-${PMD_VERSION}/bin" >> "$GITHUB_PATH"
+
+      - name: Run PMD Apex Ruleset
+        run: |
+          pmd check \
+            --dir force-app/main/default \
+            --rulesets config/ruleset-pmd.xml \
+            --format text \
+            --no-cache
