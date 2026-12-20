@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="SF AI Billing Hub Apex Ruleset"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        Enterprise Salesforce Apex static analysis ruleset enforcing security (CRUD/FLS, sharing,
+        SOQL injection), governor-limit performance, error handling, and clean design.
+    </description>
+
+    <!-- Security: CRUD/FLS violations, missing sharing declarations, SOQL injection -->
+    <rule ref="category/apex/security.xml" />
+
+    <!-- Performance: SOQL/DML/SOSL inside loops, debug statements in loops -->
+    <rule ref="category/apex/performance.xml" />
+
+    <!-- Error Prone: Empty catch blocks, hardcoded IDs, overridden sharing -->
+    <rule ref="category/apex/errorprone.xml" />
+
+    <!-- Best Practices: Apex unit test assertions, unused variables, avoid global modifiers -->
+    <rule ref="category/apex/bestpractices.xml">
+        <!-- Allow flexible assertion helper methods in test classes -->
+        <exclude name="ApexUnitTestClassShouldHaveRunAs" />
+    </rule>
+
+    <!-- Design: Cognitive & cyclomatic complexity limits -->
+    <rule ref="category/apex/design.xml">
+        <exclude name="ExcessivePublicCount" />
+    </rule>
+</ruleset>

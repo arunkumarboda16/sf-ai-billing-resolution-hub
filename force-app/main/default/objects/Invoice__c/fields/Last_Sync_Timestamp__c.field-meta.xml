@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Sync_Timestamp__c</fullName>
+    <description>UTC timestamp of the most recent billing sync from AWS; prevents stale or out-of-order callbacks from overwriting newer data.</description>
+    <label>Last Sync Timestamp</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>
