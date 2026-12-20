@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants permission to approve billing dispute credits and publish Billing_Adjustment__e events</description>
+    <isLicensed>false</isLicensed>
+    <label>Approve Billing Dispute</label>
+</CustomPermission>
