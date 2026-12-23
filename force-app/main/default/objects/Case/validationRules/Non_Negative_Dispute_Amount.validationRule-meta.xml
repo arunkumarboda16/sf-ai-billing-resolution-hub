@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Negative_Dispute_Amount</fullName>
+    <active>true</active>
+    <description>Prevents users or integrations from entering a zero or negative Dispute Amount on a billing Case</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Dispute_Amount__c)),
+    Dispute_Amount__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Dispute_Amount__c</errorDisplayField>
+    <errorMessage>Dispute Amount must be greater than $0.00</errorMessage>
+</ValidationRule>
