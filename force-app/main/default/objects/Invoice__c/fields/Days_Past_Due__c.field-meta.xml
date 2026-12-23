@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Past_Due__c</fullName>
+    <description>Number of calendar days past Due Date for invoices with an unpaid balance; returns 0 if paid or not yet due</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(Balance_Due__c &gt; 0, TODAY() &gt; Due_Date__c),
+    TODAY() - Due_Date__c,
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Past Due</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
